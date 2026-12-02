@@ -99,13 +99,11 @@ The unit tests also run locally with `pip install pyspark pytest pandas openpyxl
 
 ## Some design choices
 
-- Only built-in Spark functions, no Python UDFs, so everything runs in the Spark engine.
 - Customers and products are small, so I broadcast them in the join to avoid shuffling the orders table.
 - Notebook 04 has an assert that the aggregate profit equals the order line profit, so a wrong aggregate would fail instead of being saved.
 
 ## What I would add for production
 
 - Incremental loads with Auto Loader and MERGE instead of overwriting the tables
-- Lakeflow / DLT expectations for the data quality rules
 - A Databricks Job to run the notebooks in order with the tests as a step before the load
-- Liquid clustering on `order_year` / `customer_id` if the data gets large
+
